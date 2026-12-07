@@ -1,0 +1,42 @@
+/* Base styles (from the design's page head) */
+html,body{margin:0;background:#0b1626;color:#f2f0eb;font-family:'Schibsted Grotesk',Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+@media (hover:hover){body,a,button{cursor:none}
+}
+@keyframes up{to{transform:translateY(-50%)}
+}
+@keyframes down{from{transform:translateY(-50%)}
+to{transform:translateY(0)}
+}
+@keyframes kb{from{transform:scale(1)}
+to{transform:scale(1.14)}
+}
+@keyframes mq{to{transform:translateX(-50%)}
+}
+@keyframes dash{to{stroke-dashoffset:-32}
+}
+@keyframes pulse{0%{transform:scale(.4);opacity:.45}
+100%{transform:scale(1.6);opacity:0}
+}
+
+/* Hidden by the page runtime (filtered-out items, inactive form states) */
+[data-dc-off]{display:none!important}
+/* Hover / focus styles */
+.u-1bxr22c:hover{color:#BFDC04 !important}
+.u-1q59b5j:hover{background:rgba(242,240,235,.07) !important;color:#BFDC04 !important}
+.u-gmxi8p:hover{transform:scale(1.06) !important}
+.u-1d5kcib:hover{color:#fff !important}
+.u-gmxiaj:hover{transform:scale(1.08) !important}
+.u-10b6rb0:hover{opacity:.6 !important}
+.u-10tpayq:hover{color:#0b1626 !important}
+.u-1yh32f6:hover{background:#BFDC04 !important;color:#0b1626 !important;border-color:#BFDC04 !important}
+.u-n82adu:hover{transform:translateY(-2px) !important;color:#0b1626 !important}
+.u-309rrh:hover{background:#0b1626 !important;color:#BFDC04 !important}
+.u-yc41hg:hover{transform:translateY(-2px) !important;color:#BFDC04 !important}
+.u-1nlxme8:hover{z-index:20 !important}
+.u-1dsuifj:hover{filter:grayscale(0) !important;transform:scale(1.05) !important}
+.u-n6308t:focus{border-bottom-color:#BFDC04 !important}
+.u-16zqy62:hover{transform:translateY(-2px) !important}
+.u-1uyipib:hover{transform:translateY(-2px) !important;color:#fff !important}
