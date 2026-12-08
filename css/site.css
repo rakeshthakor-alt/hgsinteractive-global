@@ -40,3 +40,12 @@ to{transform:scale(1.14)}
 .u-n6308t:focus{border-bottom-color:#BFDC04 !important}
 .u-16zqy62:hover{transform:translateY(-2px) !important}
 .u-1uyipib:hover{transform:translateY(-2px) !important;color:#fff !important}
+/* About page, phones: milestone entries slide under the title block; leaders listed one per row */
+@media (max-width:700px){
+.ms-head{top:0 !important;z-index:2;margin:-88px -20px 0;padding:88px 20px 24px;background:#0b1626;border-bottom:1px solid rgba(242,240,235,.14)}
+.ms-list>div:first-child{border-top:0 !important}
+.lead-grid{grid-template-columns:minmax(0,1fr) !important;gap:0 !important}
+.lead-card{grid-template-columns:96px minmax(0,1fr) !important;align-items:center;justify-items:start !important;text-align:left !important;column-gap:20px !important;padding:20px 0;border-top:1px solid rgba(242,240,235,.14);transform:none !important;opacity:1 !important}
+.lead-card:last-child{border-bottom:1px solid rgba(242,240,235,.14)}
+.lead-ring{width:96px !important}
+}
