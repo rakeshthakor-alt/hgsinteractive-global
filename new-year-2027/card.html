@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy New Year 2027 — Client Greeting Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #d9d6e3; }
+  body { display: flex; justify-content: center; padding: 24px 0; font-family: "Inter", system-ui, sans-serif; }
+  @media print { html, body { background: none; padding: 0; } }
+
+  :root {
+    --ink: #1f1a3d;        /* deep midnight plum */
+    --ink-soft: #4a4566;
+    --coral: #ff6b57;
+    --gold: #c9a24a;
+  }
+
+  .card {
+    position: relative;
+    width: 210mm; height: 297mm;
+    overflow: hidden;
+    color: var(--ink);
+    /* soft aurora mesh */
+    background:
+      radial-gradient(60% 45% at 12% 8%,  #ffd9c7 0%, transparent 70%),
+      radial-gradient(55% 40% at 95% 18%, #e4dcff 0%, transparent 70%),
+      radial-gradient(70% 50% at 85% 85%, #ffc9b8 0%, transparent 70%),
+      radial-gradient(60% 45% at 5% 92%,  #d6e6ff 0%, transparent 70%),
+      linear-gradient(160deg, #fff6ee 0%, #f6efff 55%, #fff1ea 100%);
+    box-shadow: 0 30px 80px rgba(31,26,61,.25);
+  }
+  @media print { .card { box-shadow: none; } .grain { display: none; } }
+
+  /* fine grain */
+  .grain { position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply; pointer-events: none; }
+
+  /* decorative orbit lines */
+  .orbits { position: absolute; inset: 0; pointer-events: none; }
+
+  .inner {
+    position: relative; z-index: 2; height: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20mm 20mm 16mm;
+  }
+
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 8.5pt; letter-spacing: .32em; text-transform: uppercase; font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .eyebrow::before, .eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .5; }
+
+  .hny {
+    margin-top: 7mm;
+    font-family: "Playfair Display", serif; font-style: italic; font-weight: 400;
+    font-size: 30pt; letter-spacing: -.01em; line-height: 1;
+  }
+  .hny b {
+    font-family: "Inter", sans-serif; font-style: normal; font-weight: 900;
+    color: var(--coral); letter-spacing: -.02em; padding: 0 .06em;
+  }
+
+  .year { margin-top: 6mm; width: 150mm; height: auto; display: block; }
+
+  .message { margin-top: 4mm; max-width: 138mm; text-align: center; }
+  .message h2 {
+    font-weight: 800; font-size: 19pt; letter-spacing: -.02em; line-height: 1.2;
+  }
+  .message h2 em { font-family: "Playfair Display", serif; font-weight: 500; color: var(--coral); }
+  .message p {
+    margin-top: 4.5mm; font-size: 10.5pt; line-height: 1.65; color: var(--ink-soft);
+  }
+  .message p.salute { color: var(--ink); font-weight: 600; margin-top: 5mm; }
+
+  .values {
+    margin-top: 7mm; display: flex; gap: 8px; justify-content: center;
+  }
+  .values span {
+    font-size: 8pt; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+    padding: 6px 13px; border-radius: 999px;
+    background: rgba(255,255,255,.55); border: 1px solid rgba(31,26,61,.12);
+    backdrop-filter: blur(4px);
+  }
+
+  .footer {
+    margin-top: auto; width: 100%;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    border-top: 1px solid rgba(31,26,61,.15); padding-top: 6mm;
+  }
+  .sign small { display: block; font-size: 8.5pt; color: var(--ink-soft); letter-spacing: .04em; }
+  .sign strong { display: block; margin-top: 2px; font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; font-size: 17pt; }
+  .pill {
+    font-weight: 700; font-size: 10pt; letter-spacing: .5em; padding: 5px 8px 5px 16px;
+    border: 1.5px solid var(--ink); border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- grain -->
+  <svg class="grain" width="100%" height="100%" aria-hidden="true">
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .55  0 0 0 .55 0"/></filter>
+    <rect width="100%" height="100%" filter="url(#n)"/>
+  </svg>
+
+  <!-- orbit lines + sparkles -->
+  <svg class="orbits" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#1f1a3d" stroke-opacity=".10" stroke-width=".25">
+      <ellipse cx="105" cy="118" rx="118" ry="62" transform="rotate(-14 105 118)"/>
+      <ellipse cx="105" cy="118" rx="96" ry="44" transform="rotate(-14 105 118)" stroke-dasharray="1 2"/>
+    </g>
+    <g fill="#ff6b57">
+      <path d="M182 46 l1.1 3.4 3.4 1.1 -3.4 1.1 -1.1 3.4 -1.1 -3.4 -3.4 -1.1 3.4 -1.1z"/>
+      <circle cx="22" cy="150" r="1.1"/>
+    </g>
+    <g fill="#c9a24a">
+      <path d="M27 72 l.8 2.4 2.4 .8 -2.4 .8 -.8 2.4 -.8 -2.4 -2.4 -.8 2.4 -.8z"/>
+      <path d="M188 168 l.7 2 2 .7 -2 .7 -.7 2 -.7 -2 -2 -.7 2 -.7z"/>
+      <circle cx="170" cy="30" r=".8"/>
+    </g>
+  </svg>
+
+  <div class="inner">
+    <div class="eyebrow">Season's Greetings</div>
+
+    <div class="hny">Happy<b>NEW</b>Year</div>
+
+    <!-- 2027 — interlocking knockout numerals -->
+    <svg class="year" viewBox="0 0 640 520" role="img" aria-label="2027">
+      <defs>
+        <linearGradient id="inkGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2b2350"/>
+          <stop offset="1" stop-color="#1a1534"/>
+        </linearGradient>
+        <!-- everything outside the middle band -->
+        <clipPath id="outsideBand">
+          <rect x="0" y="0" width="640" height="125"/>
+          <rect x="0" y="490" width="640" height="30"/>
+        </clipPath>
+        <mask id="bandMask">
+          <rect x="0" y="0" width="640" height="520" fill="#fff"/>
+          <g font-family="Inter" font-weight="800" font-size="300" fill="#000" text-anchor="middle">
+            <text x="310" y="250">0</text>
+            <text x="310" y="490">2</text>
+          </g>
+        </mask>
+      </defs>
+
+      <g font-family="Inter" font-weight="800" font-size="300" fill="#221c45" text-anchor="middle">
+        <text x="104" y="250">2</text>
+        <text x="520" y="490">7</text>
+        <g clip-path="url(#outsideBand)">
+          <text x="310" y="250">0</text>
+          <text x="310" y="490">2</text>
+        </g>
+      </g>
+      <!-- inverted band: digits become cut-outs -->
+      <rect x="208" y="125" width="204" height="365" fill="#221c45" mask="url(#bandMask)"/>
+      <rect x="208" y="502" width="204" height="6" rx="3" fill="#ff6b57"/>
+    </svg>
+
+    <div class="message">
+      <h2>Here's to new chapters, <em>written together.</em></h2>
+      <p class="salute">Dear Valued Partner,</p>
+      <p>
+        As we step into 2027, we pause to say a heartfelt thank you. Your trust, collaboration and
+        shared ambition shaped every milestone of the past year — turning bold ideas into results
+        we are genuinely proud of.
+      </p>
+      <p>
+        May the year ahead bring you renewed energy, meaningful growth and many moments of success
+        worth celebrating. We look forward to creating what's next — side by side.
+      </p>
+    </div>
+
+    <div class="values">
+      <span>Gratitude</span><span>Growth</span><span>Partnership</span>
+    </div>
+
+    <div class="footer">
+      <div class="sign">
+        <small>With warm wishes,</small>
+        <strong>Team HGS Interactive</strong>
+      </div>
+      <div class="pill">2027</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
