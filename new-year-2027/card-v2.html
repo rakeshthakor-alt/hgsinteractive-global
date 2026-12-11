@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy New Year 2027 — Client Greeting Card (Gold Edition)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e4dc; }
+  body { display: flex; justify-content: center; padding: 24px 0; font-family: "Inter", system-ui, sans-serif; }
+  @media print { html, body { background: none; padding: 0; } }
+
+  :root {
+    --ink: #3a2e1f;
+    --ink-soft: #6b5d4a;
+    --gold-1: #f7e3a1;
+    --gold-2: #d9a93e;
+    --gold-3: #a8741a;
+  }
+
+  .card {
+    position: relative; width: 210mm; height: 297mm; overflow: hidden; color: var(--ink);
+    background:
+      radial-gradient(45% 35% at 72% 22%, rgba(255,226,170,.85) 0%, rgba(255,226,170,0) 70%),
+      radial-gradient(60% 40% at 20% 30%, #ffffff 0%, rgba(255,255,255,0) 70%),
+      radial-gradient(70% 45% at 50% 100%, #f3e6d3 0%, rgba(243,230,211,0) 70%),
+      linear-gradient(170deg, #fbf9f6 0%, #f1ece6 45%, #efe7dc 100%);
+    box-shadow: 0 30px 80px rgba(58,46,31,.25);
+  }
+  @media print { .card { box-shadow: none; } }
+
+  /* ---------- light effects ---------- */
+  .fx { position: absolute; pointer-events: none; }
+  .glow { right: -60px; top: 40px; width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,214,140,.55) 0%, rgba(255,214,140,0) 65%); filter: blur(10px); }
+  .leak { width: 120px; height: 900px; top: -120px; filter: blur(22px); opacity: .55; transform: rotate(18deg); }
+  .leak.a { right: 70px; background: linear-gradient(180deg, transparent, rgba(255,170,190,.7), rgba(255,230,140,.7), rgba(150,230,200,.6), rgba(150,180,255,.6), transparent); }
+  .leak.b { right: 10px; width: 40px; opacity: .45; background: linear-gradient(180deg, transparent, rgba(255,255,255,1), transparent); filter: blur(10px); }
+  .leak.c { left: -40px; width: 80px; opacity: .35; transform: rotate(-12deg); background: linear-gradient(180deg, transparent, rgba(255,255,255,1), rgba(255,236,190,.9), transparent); }
+  .bokeh { border-radius: 50%; background: radial-gradient(circle, rgba(255,232,180,.9), rgba(255,232,180,0) 70%); }
+
+  /* ---------- hanging props ---------- */
+  .hang { position: absolute; top: 0; display: flex; flex-direction: column; align-items: center; z-index: 3; }
+  .hang .string { width: 1px; background: linear-gradient(#c9a24a00, #c9a24acc); }
+  .bauble { position: relative; border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #fffbe8 0%, #f4d98a 18%, #d8a63c 48%, #8f5f12 82%, #6d4609 100%);
+    box-shadow: 0 10px 18px rgba(120,80,20,.28), inset -4px -6px 10px rgba(80,50,0,.25); }
+  .bauble::before { content: ""; position: absolute; left: 50%; top: -6px; transform: translateX(-50%);
+    width: 32%; height: 8px; border-radius: 2px; background: linear-gradient(90deg, #8f6a26, #f2dc9a, #8f6a26); }
+  .bauble.silver { background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f3efe8 20%, #cfc6b8 52%, #8c8170 85%, #6d6455 100%); }
+  .star-svg { filter: drop-shadow(0 6px 8px rgba(120,80,20,.25)); }
+
+  /* ---------- 3D numerals ---------- */
+  .year { position: absolute; right: 12mm; top: 30mm; width: 118mm; height: 136mm; perspective: 900px; z-index: 2; }
+  .year .rot { position: absolute; inset: 0; transform: rotateY(-16deg) rotateZ(-1deg); transform-style: preserve-3d; }
+  .row { position: absolute; display: flex; gap: 4px; }
+  .row.r1 { left: 0; top: 0; }
+  .row.r2 { left: 26px; top: 238px; }
+  .d { position: relative; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 262px; line-height: .92; letter-spacing: -.02em; }
+  .d .back, .d .face { display: block; }
+  .d .back { color: #e5bb55; } /* extrusion via generated text-shadow */
+  .d .face { position: absolute; left: 0; top: 0;
+    background: linear-gradient(165deg, #ffffff 0%, #fffdf8 30%, #f5ede0 55%, #ffffff 70%, #ede2cf 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 .6px rgba(214,170,80,.7)); }
+  .d .shine { position: absolute; left: 0; top: 0; color: transparent;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.95) 42%, transparent 52%);
+    -webkit-background-clip: text; background-clip: text; }
+
+  /* ---------- copy ---------- */
+  .hny { position: absolute; left: 16mm; top: 64mm; z-index: 3; }
+  .hny .gold, .gold {
+    background: linear-gradient(180deg, #fff1b8 0%, #f0c95a 35%, #c8901f 60%, #e9b94a 80%, #8a5a0c 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 0 rgba(122,82,14,.45)) drop-shadow(0 8px 10px rgba(122,82,14,.22));
+  }
+  .hny .l1 { display: block; font-family: "Montserrat"; font-weight: 900; font-size: 34pt; letter-spacing: .08em; line-height: 1; }
+  .hny .l2 { display: block; font-family: "Montserrat"; font-weight: 900; font-size: 40pt; letter-spacing: .02em; line-height: 1.05; margin-top: 2mm; }
+  .hny .tag { display: block; margin-top: 5mm; font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; font-size: 15pt; color: var(--ink-soft); }
+  .hny .rule { display: block; margin-top: 5mm; width: 46mm; height: 2px; background: linear-gradient(90deg, #c8901f, rgba(200,144,31,0)); }
+
+  .message { position: absolute; left: 20mm; right: 20mm; top: 178mm; text-align: center; z-index: 3; }
+  .message h2 { font-family: "Montserrat"; font-weight: 800; font-size: 17pt; letter-spacing: -.01em; line-height: 1.25; color: var(--ink); }
+  .message h2 em { font-family: "Playfair Display", serif; font-weight: 600; }
+  .message p { margin: 4mm auto 0; max-width: 150mm; font-size: 10.3pt; line-height: 1.65; color: var(--ink-soft); }
+  .message p.salute { color: var(--ink); font-weight: 600; margin-top: 5mm; }
+
+  .values { margin-top: 6mm; display: flex; gap: 8px; justify-content: center; }
+  .values span { font-family: "Montserrat"; font-size: 7.6pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 999px; color: #7a5410;
+    background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,244,220,.75)); border: 1px solid rgba(200,144,31,.45); }
+
+  .footer { position: absolute; left: 16mm; right: 16mm; bottom: 14mm; z-index: 3;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    border-top: 1px solid rgba(168,116,26,.35); padding-top: 5mm; }
+  .sign small { display: block; font-size: 8.5pt; color: var(--ink-soft); letter-spacing: .04em; }
+  .sign strong { display: block; margin-top: 2px; font-family: "Playfair Display", serif; font-style: italic; font-weight: 600; font-size: 17pt; color: var(--ink); }
+  .pill { font-family: "Montserrat"; font-weight: 800; font-size: 10pt; letter-spacing: .5em; padding: 5px 8px 5px 16px;
+    border: 1.5px solid #b07d1e; border-radius: 999px; color: #8a5a0c; }
+
+  .confetti, .glasses { position: absolute; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- light & atmosphere -->
+  <div class="fx glow"></div>
+  <div class="fx leak a"></div>
+  <div class="fx leak b"></div>
+  <div class="fx leak c"></div>
+  <div class="fx bokeh" style="left:40mm;top:22mm;width:40px;height:40px;opacity:.7"></div>
+  <div class="fx bokeh" style="left:62mm;top:150mm;width:70px;height:70px;opacity:.5"></div>
+  <div class="fx bokeh" style="right:16mm;top:170mm;width:54px;height:54px;opacity:.6"></div>
+  <div class="fx bokeh" style="left:12mm;top:132mm;width:26px;height:26px;opacity:.8"></div>
+  <div class="fx bokeh" style="right:58mm;top:12mm;width:30px;height:30px;opacity:.7"></div>
+
+  <!-- confetti & streamers (generated) -->
+  <svg class="confetti" id="confetti" viewBox="0 0 210 297" width="100%" height="100%" style="inset:0;z-index:1" aria-hidden="true">
+    <defs>
+      <linearGradient id="gStream" x1="0" x2="1"><stop offset="0" stop-color="#f7e3a1"/><stop offset=".5" stop-color="#d9a93e"/><stop offset="1" stop-color="#a8741a"/></linearGradient>
+    </defs>
+    <!-- serpentine streamers -->
+    <path d="M168 262 C 176 250, 188 266, 196 254 S 208 244, 216 252" fill="none" stroke="url(#gStream)" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
+    <path d="M150 176 c 4 -6, 9 2, 13 -4 s 9 2, 12 -4" fill="none" stroke="#e6c46a" stroke-width=".8" stroke-linecap="round" opacity=".8"/>
+  </svg>
+
+  <!-- hanging baubles & stars -->
+  <div class="hang" style="left:19mm"><div class="string" style="height:40mm"></div><div class="bauble" style="width:15mm;height:15mm"></div></div>
+  <div class="hang" style="left:44mm"><div class="string" style="height:20mm"></div>
+    <svg class="star-svg" width="34" height="34" viewBox="0 0 24 24"><defs><linearGradient id="st1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2bf"/><stop offset=".5" stop-color="#e2b246"/><stop offset="1" stop-color="#9b6714"/></linearGradient></defs><path d="M12 1.8l3.1 6.6 7.1.8-5.3 4.9 1.5 7.1L12 17.6l-6.4 3.6 1.5-7.1L1.8 9.2l7.1-.8z" fill="url(#st1)"/></svg>
+  </div>
+  <div class="hang" style="left:96mm"><div class="string" style="height:56mm"></div><div class="bauble" style="width:11mm;height:11mm"></div></div>
+  <div class="hang" style="left:131mm"><div class="string" style="height:14mm"></div>
+    <svg class="star-svg" width="26" height="26" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.1.8-5.3 4.9 1.5 7.1L12 17.6l-6.4 3.6 1.5-7.1L1.8 9.2l7.1-.8z" fill="url(#st1)"/></svg>
+  </div>
+  <div class="hang" style="left:184mm"><div class="string" style="height:86mm"></div><div class="bauble" style="width:13mm;height:13mm"></div></div>
+  <div class="hang" style="left:198mm"><div class="string" style="height:30mm"></div><div class="bauble silver" style="width:9mm;height:9mm"></div></div>
+
+  <!-- 3D 2027 -->
+  <div class="year" aria-label="2027">
+    <div class="rot">
+      <div class="row r1"><span class="d">2</span><span class="d">0</span></div>
+      <div class="row r2"><span class="d">2</span><span class="d">7</span></div>
+    </div>
+  </div>
+
+  <!-- headline -->
+  <div class="hny">
+    <span class="l1 gold">HAPPY</span>
+    <span class="l2 gold">NEW<br>YEAR</span>
+    <span class="tag">Cheers to what's next.</span>
+    <span class="rule"></span>
+  </div>
+
+  <!-- champagne glasses -->
+  <svg class="glasses" viewBox="0 0 120 120" style="left:14mm;top:136mm;width:34mm;height:34mm;z-index:3" aria-hidden="true">
+    <defs>
+      <linearGradient id="bub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c9"/><stop offset="1" stop-color="#e6b54a"/></linearGradient>
+      <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#b78427"/><stop offset=".5" stop-color="#f3d78a"/><stop offset="1" stop-color="#9b6a17"/></linearGradient>
+    </defs>
+    <g transform="rotate(-14 40 70)">
+      <path d="M28 18 h24 l-3 34 a9 9 0 0 1 -18 0 z" fill="url(#bub)" opacity=".85"/>
+      <path d="M28 18 h24 l-3 34 a9 9 0 0 1 -18 0 z" fill="none" stroke="url(#gl)" stroke-width="2"/>
+      <path d="M40 61 v34 M30 97 h20" stroke="url(#gl)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="37" cy="40" r="1.4" fill="#fff"/><circle cx="43" cy="32" r="1" fill="#fff"/><circle cx="40" cy="48" r="1.2" fill="#fff"/>
+    </g>
+    <g transform="rotate(14 80 70)">
+      <path d="M68 18 h24 l-3 34 a9 9 0 0 1 -18 0 z" fill="url(#bub)" opacity=".85"/>
+      <path d="M68 18 h24 l-3 34 a9 9 0 0 1 -18 0 z" fill="none" stroke="url(#gl)" stroke-width="2"/>
+      <path d="M80 61 v34 M70 97 h20" stroke="url(#gl)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="78" cy="38" r="1.2" fill="#fff"/><circle cx="83" cy="46" r="1.4" fill="#fff"/>
+    </g>
+    <!-- clink sparkle -->
+    <g fill="#e2b246">
+      <path d="M60 4 l1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 5 -1.6z"/>
+      <circle cx="50" cy="8" r="1.2"/><circle cx="71" cy="9" r="1.2"/>
+    </g>
+  </svg>
+
+  <!-- message -->
+  <div class="message">
+    <h2>Thank you for a remarkable year — <em>here's to an even brighter 2027.</em></h2>
+    <p class="salute">Dear Valued Partner,</p>
+    <p>
+      As the clock turns to 2027, we want to celebrate you. Your trust, collaboration and shared
+      ambition turned big ideas into real results this past year, and every milestone we reached
+      was made better by working alongside you.
+    </p>
+    <p>
+      May the new year bring you fresh inspiration, bold growth and plenty of reasons to celebrate.
+      We're excited for the journey ahead — and for everything we'll create together.
+    </p>
+    <div class="values"><span>Gratitude</span><span>Growth</span><span>Partnership</span></div>
+  </div>
+
+  <div class="footer">
+    <div class="sign">
+      <small>With warm wishes,</small>
+      <strong>Team HGS Interactive</strong>
+    </div>
+    <div class="pill">2027</div>
+  </div>
+</div>
+
+<script>
+  // Build 3D extruded numerals: back layer = gold/ivory banded extrusion, face = glossy pearl
+  document.querySelectorAll('.d').forEach(d => {
+    const ch = d.textContent; d.textContent = '';
+    const steps = 18, sh = [];
+    for (let i = 1; i <= steps; i++) {
+      // bands: gold rim → ivory core → gold edge, like a white-and-gold layered letter
+      const c = i <= 3 ? '#f2d27a' : i <= 5 ? '#c8901f' : i <= 11 ? '#f3ead9' : i <= 13 ? '#d9a93e' : i <= 16 ? '#f7e3a1' : '#a8741a';
+      sh.push(`${(i * 0.9).toFixed(1)}px ${(i * 0.55).toFixed(1)}px 0 ${c}`);
+    }
+    sh.push('24px 26px 22px rgba(120,80,20,.28)', '40px 46px 50px rgba(120,80,20,.18)');
+    const back = Object.assign(document.createElement('span'), { className: 'back', textContent: ch });
+    back.style.textShadow = sh.join(',');
+    const face = Object.assign(document.createElement('span'), { className: 'face', textContent: ch });
+    const shine = Object.assign(document.createElement('span'), { className: 'shine', textContent: ch });
+    d.append(back, face, shine);
+  });
+
+  // Sprinkle confetti: gold flakes, tiny ribbons and dots
+  (function () {
+    const svg = document.getElementById('confetti'), ns = 'http://www.w3.org/2000/svg';
+    const cols = ['#e2b246', '#f2d27a', '#c8901f', '#f7e3a1', '#ffffff', '#e9c9a0'];
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 90; i++) {
+      const x = rnd() * 210, y = rnd() * 297;
+      // keep the text areas calm
+      if (y > 172 && y < 262 && x > 18 && x < 192) continue;
+      if (y > 60 && y < 130 && x < 75) continue;
+      const c = cols[(rnd() * cols.length) | 0], t = rnd();
+      let el;
+      if (t < .45) { el = document.createElementNS(ns, 'rect'); el.setAttribute('width', (1 + rnd() * 1.6).toFixed(2)); el.setAttribute('height', (.5 + rnd() * .7).toFixed(2)); }
+      else if (t < .8) { el = document.createElementNS(ns, 'circle'); el.setAttribute('r', (.3 + rnd() * .7).toFixed(2)); }
+      else { el = document.createElementNS(ns, 'path'); el.setAttribute('d', 'M0 0 l.7 2 2 .7 -2 .7 -.7 2 -.7 -2 -2 -.7 2 -.7z'); }
+      el.setAttribute('fill', c); el.setAttribute('opacity', (.55 + rnd() * .45).toFixed(2));
+      el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rnd() * 360) | 0})`);
+      if (c === '#ffffff') el.setAttribute('stroke', '#e2c27a'), el.setAttribute('stroke-width', '.15');
+      svg.appendChild(el);
+    }
+  })();
+</script>
+</body>
+</html>
