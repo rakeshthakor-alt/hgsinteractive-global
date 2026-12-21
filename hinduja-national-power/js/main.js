@@ -25,6 +25,11 @@
   gsap.defaults({ ease: "expo.out", duration: 1.2 });
   const EASE_IO = "power4.inOut";
 
+  // Storage can be unavailable (private modes, sandboxed frames): never let it stop the page
+  const store = {
+    get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* ignore */ } },
+  };
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const lerp = (a, b, n) => a + (b - a) * n;
@@ -92,7 +97,7 @@
   function leave(href, label) {
     if (REDUCED || !curtain) { window.location.href = href; return; }
     if (lenis) lenis.stop();
-    sessionStorage.setItem("hnp-arrive", "1");
+    store.set("hnp-arrive", "1");
     if (curtainLabel) curtainLabel.textContent = label || "";
     gsap.timeline({ onComplete: () => { window.location.href = href; } })
       .set(curtainPanels, { yPercent: 100 })
@@ -382,9 +387,9 @@
 
     // Loader: first visit in a session only
     const loader = $(".loader");
-    const seen = sessionStorage.getItem("hnp-loaded");
+    const seen = store.get("hnp-loaded");
     if (loader && !seen && !REDUCED && !html.classList.contains("is-arriving")) {
-      sessionStorage.setItem("hnp-loaded", "1");
+      store.set("hnp-loaded", "1");
       if (lenis) lenis.stop();
       const num = $(".loader-num", loader);
       const o = { v: 0 };
