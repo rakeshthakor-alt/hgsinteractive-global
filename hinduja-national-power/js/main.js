@@ -611,7 +611,7 @@ function hnpStart() {
         listBtns.forEach((b, j) => b.classList.toggle("is-active", j === i));
         const swap = () => {
           ix.textContent = String(i + 1).padStart(2, "0"); t.textContent = p.t; d.textContent = p.d;
-          if (ph) { ph.src = `assets/img/${p.img}-900.webp`; ph.alt = p.t; }
+          if (ph) ph.src = `assets/img/${p.img}-900.webp`;
         };
 
         gsap.timeline()
