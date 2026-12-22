@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230d0e0b'/%3E%3Cpath d='M4 20c5-11 9-11 16 0s11 11 16 0' fill='none' stroke='%23ff4a1c' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("hnp-arrive")){document.documentElement.classList.add("is-arriving");sessionStorage.removeItem("hnp-arrive")}}catch(e){}</script>
 </head>
@@ -43,6 +43,7 @@
   <div class="menu-aside">
     <div><h3 class="mono">Palavalasa · IST</h3><p class="menu-clock" data-clock></p></div>
     <div><h3 class="mono">Write to us</h3><a class="wire" href="contact.html" data-label="Contact">Enquiry form <span class="arrow"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6.5 4H14v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6.5 4H14v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></div>
+    <div><h3 class="mono">Animation</h3><button class="motion-toggle" type="button" data-motion-toggle aria-pressed="true"><span class="sw" aria-hidden="true"></span>Motion: <span data-motion-label>Full</span></button></div>
     <div><h3 class="mono">Part of</h3><a class="wire" href="https://www.hindujagroup.com" target="_blank" rel="noopener">The Hinduja Group <span class="arrow"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6.5 4H14v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6.5 4H14v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></div>
   </div>
 </nav>
@@ -52,6 +53,7 @@
   <!-- 01 · SPLIT HERO ─ magnetic letters left, the form right -->
   <section class="c-hero" aria-labelledby="c-title">
     <div class="c-left">
+      <figure class="c-photo" aria-hidden="true"><img src="assets/img/coast-sunrise-1600.webp" srcset="assets/img/coast-sunrise-900.webp 900w, assets/img/coast-sunrise-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="500" height="333" alt="" decoding="async" fetchpriority="high"></figure>
       <span class="label" style="color:var(--foam)">04 / Contact</span>
       <h1 class="display" id="c-title"><span class="big">Talk to us<span class="dot">.</span></span><span class="serif">we read every message</span></h1>
       <div class="clock-row">
@@ -101,7 +103,7 @@
     <h2 class="sr-only" id="off-title">Our offices</h2>
     <div class="wrap grid">
       <article class="office office-a" data-reveal>
-        <svg class="coast" viewBox="0 0 300 300" aria-hidden="true"><path d="M280 0c-20 50-60 70-90 110s-60 60-100 100-60 60-90 90" fill="none" stroke="#ff4a1c" stroke-width="1.5"/><circle cx="150" cy="150" r="6" fill="#ff4a1c"/><circle class="pulse" cx="150" cy="150" r="14" fill="none" stroke="#ff4a1c"/></svg>
+        <figure class="office-photo" aria-hidden="true"><img src="assets/img/plant-dusk-1600.webp" srcset="assets/img/plant-dusk-900.webp 900w, assets/img/plant-dusk-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="1600" height="1065" alt="" decoding="async" loading="lazy"></figure>
         <div>
           <span class="label label--ember">The plant</span>
           <h3 class="display office-title" style="font-size:clamp(48px,5.4vw,100px);margin-top:20px">Palavalasa</h3>
@@ -174,7 +176,15 @@
     <div class="footer-base">
       <span>&copy; <span data-year>2026</span> Hinduja National Power Corporation Ltd.</span>
       <span>A Hinduja Group company</span>
+      <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="true"><span class="sw" aria-hidden="true"></span>Motion: <span data-motion-label>Full</span></button>
       <a href="#main">Back to top &uarr;</a>
+    </div>
+    <details class="credits">
+      <summary>Photo credits</summary>
+      <p>Photographs are representative, used under the licences shown, until HNPCL's own photography is supplied.</p>
+      <ul>{CREDITS}</ul>
+    </details>
+    <div>
     </div>
   </div>
 </footer>

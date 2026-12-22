@@ -1,21 +1,37 @@
 /* ==========================================================================
    Hinduja National Power — motion & interaction
    GSAP + ScrollTrigger for choreography, Lenis for inertia scrolling.
-   Every module checks `REDUCED` and degrades to a static, readable page.
+   Motion has two modes. "full" is the complete experience. "calm" is chosen
+   when the device asks for reduced motion (or the visitor picks it): reveals,
+   counters, menu and page transitions still play, but scroll-hijacking,
+   parallax, pinning, cursor effects and endless loops are dropped.
+   Override with ?motion=full or ?motion=calm, or the switch in the menu/footer.
    ========================================================================== */
-(() => {
+function hnpStart() {
   "use strict";
 
   const html = document.documentElement;
   const body = document.body;
   const PAGE = body.dataset.page;
-  const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const OS_REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const local = {
+    get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } },
+  };
+  const urlMotion = new URLSearchParams(location.search).get("motion");
+  if (urlMotion === "full" || urlMotion === "calm") local.set("hnp-motion", urlMotion);
+  const chosen = local.get("hnp-motion");
+  const MOTION = chosen === "full" || chosen === "calm" ? chosen : OS_REDUCE ? "calm" : "full";
+  const REDUCED = MOTION === "calm"; // drops heavy movement only
+  const AUTO_CALM = REDUCED && !chosen;
   const FINE = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const DESKTOP = () => window.matchMedia("(min-width: 821px)").matches;
   const hasGSAP = typeof window.gsap !== "undefined";
 
-  if (REDUCED) html.classList.add("reduced");
-  if (!hasGSAP) { html.classList.remove("js"); return; }
+  html.classList.add(REDUCED ? "calm" : "full-motion");
+  html.dataset.motion = MOTION;
+  console.info(`[HNP] motion: ${MOTION}${AUTO_CALM ? " (device asks for reduced motion)" : chosen ? " (chosen by visitor)" : ""}; GSAP ${hasGSAP ? "loaded" : "missing"}`);
+  if (!hasGSAP) { html.classList.remove("js"); console.warn("[HNP] Animation library did not load: check that the js/vendor folder sits next to the pages."); return; }
 
   const { gsap } = window;
   gsap.registerPlugin(window.ScrollTrigger);
@@ -92,10 +108,10 @@
   const curtain = $(".curtain");
   const curtainPanels = curtain ? $$("i", curtain) : [];
   const curtainLabel = curtain ? $(".curtain-label", curtain) : null;
-  if (curtainPanels.length) gsap.set(curtainPanels, { y: 0, yPercent: html.classList.contains("is-arriving") && !REDUCED ? 0 : 100 });
+  if (curtainPanels.length) gsap.set(curtainPanels, { y: 0, yPercent: html.classList.contains("is-arriving") ? 0 : 100 });
 
   function leave(href, label) {
-    if (REDUCED || !curtain) { window.location.href = href; return; }
+    if (!curtain) { window.location.href = href; return; }
     if (lenis) lenis.stop();
     store.set("hnp-arrive", "1");
     if (curtainLabel) curtainLabel.textContent = label || "";
@@ -110,7 +126,7 @@
     if (!curtain) return Promise.resolve();
     const arriving = html.classList.contains("is-arriving");
     html.classList.remove("is-arriving");
-    if (!arriving || REDUCED) {
+    if (!arriving) {
       gsap.set(curtainPanels, { yPercent: 100 });
       return Promise.resolve();
     }
@@ -172,8 +188,7 @@
     menuBtn.setAttribute("aria-expanded", "true");
     menu.removeAttribute("inert");
     if (lenis) lenis.stop();
-    if (REDUCED) { gsap.set(menu, { visibility: "visible", clipPath: "none" }); }
-    else { menuTl = buildMenuTl(); menuTl.timeScale(1).play(0); }
+    menuTl = buildMenuTl(); menuTl.timeScale(1).play(0);
     setTimeout(() => { const f = $(".menu-link", menu); if (f) f.focus({ preventScroll: true }); }, 400);
   }
   function closeMenu() {
@@ -183,7 +198,7 @@
     menuBtn.setAttribute("aria-expanded", "false");
     menu.setAttribute("inert", "");
     if (lenis) lenis.start();
-    if (REDUCED || !menuTl) { gsap.set(menu, { visibility: "hidden" }); return; }
+    if (!menuTl) { gsap.set(menu, { visibility: "hidden" }); return; }
     menuTl.timeScale(1.6).reverse();
     menuBtn.focus({ preventScroll: true });
   }
@@ -255,7 +270,6 @@
      Generic scroll reveals
      ------------------------------------------------------------------------ */
   function initReveals() {
-    if (REDUCED) return;
     // Masked headline lines
     $$("[data-lines]").forEach((el) => {
       if (el.closest("[data-intro]")) return; // handled by intro timelines
@@ -270,8 +284,22 @@
       start: "top 90%",
       onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.2, stagger: 0.09 }),
     });
-    // Parallax
-    $$("[data-parallax]").forEach((el) => {
+    // Photos: a curtain wipes up while the image settles from a slight zoom
+    $$("[data-img-reveal]").forEach((fig) => {
+      const im = $("img", fig);
+      gsap.timeline({ scrollTrigger: { trigger: fig, start: "top 88%" } })
+        .fromTo(fig, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: "expo.inOut" })
+        .fromTo(im, { scale: 1.3 }, { scale: 1, duration: 2, ease: "expo.out" }, 0.1);
+    });
+    // Full-bleed bands: the photo eases back as the band crosses the screen
+    $$("[data-img-zoom]").forEach((fig) => {
+      const im = $("img", fig);
+      if (REDUCED) { gsap.fromTo(im, { scale: 1.15 }, { scale: 1, duration: 2.2, ease: "power3.out", scrollTrigger: { trigger: fig, start: "top 80%" } }); return; }
+      gsap.fromTo(im, { scale: 1.3, yPercent: -6 }, { scale: 1, yPercent: 6, ease: "none", scrollTrigger: { trigger: fig.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
+    });
+
+    // Parallax (full motion only)
+    if (!REDUCED) $$("[data-parallax]").forEach((el) => {
       const s = parseFloat(el.dataset.parallax) || 0.2;
       gsap.fromTo(el, { yPercent: -s * 50 }, {
         yPercent: s * 50, ease: "none",
@@ -374,21 +402,21 @@
 
     // Intro choreography (after loader / curtain)
     const intro = () => {
-      if (REDUCED) return;
       const tl = gsap.timeline();
       tl.fromTo(".hero-title .line-inner", { yPercent: 115, rotate: 3 }, { yPercent: 0, rotate: 0, duration: 1.6, stagger: 0.1 })
         .fromTo(".hero-title .serif", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 1.2 }, 0.6)
         .fromTo(".hero-meta > *, .hero-base > *", { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: 0.07, duration: 1 }, 0.5)
-        .fromTo(canvas, { opacity: 0 }, { opacity: 0.9, duration: 2.4, ease: "power2.out" }, 0.2);
+        .fromTo(canvas, { opacity: 0 }, { opacity: 0.55, duration: 2.4, ease: "power2.out" }, 0.2)
+        .fromTo(".hero-photo img", { scale: 1.18, opacity: 0 }, { scale: 1, opacity: 1, duration: 3, ease: "power3.out" }, 0);
       const mw = $("[data-hero-mw]");
       if (mw) { const o = { v: 0 }; tl.to(o, { v: 1040, duration: 2.2, ease: "power3.out", onUpdate: () => (mw.textContent = Math.round(o.v).toLocaleString("en-IN")) }, 0.6); }
     };
-    if (!REDUCED) gsap.set(".hero-title .line-inner", { yPercent: 115 });
+    gsap.set(".hero-title .line-inner", { yPercent: 115 });
 
     // Loader: first visit in a session only
     const loader = $(".loader");
     const seen = store.get("hnp-loaded");
-    if (loader && !seen && !REDUCED && !html.classList.contains("is-arriving")) {
+    if (loader && !seen && !html.classList.contains("is-arriving")) {
       store.set("hnp-loaded", "1");
       if (lenis) lenis.stop();
       const num = $(".loader-num", loader);
@@ -402,6 +430,8 @@
       if (loader) loader.remove();
       arrive().then(intro);
     }
+
+    if (!REDUCED) gsap.to(".hero-photo img", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
     // Ticker — endless, accelerates with scroll velocity, reverses on scroll up
     const track = $(".ticker-track");
@@ -424,7 +454,7 @@
     const man = $(".manifesto-text");
     if (man) {
       split(man, "words");
-      if (!REDUCED) {
+      {
         gsap.to($$(".word", man), {
           opacity: 1, stagger: 0.1, ease: "none",
           scrollTrigger: { trigger: man, start: "top 78%", end: "bottom 45%", scrub: 0.6 },
@@ -478,7 +508,7 @@
         // Inner parallax for each stage's art & ghost numeral
         $$(".stage", jTrack).forEach((s) => {
           const art = $(".stage-art", s), ghost = $(".stage-ghost", s);
-          if (art) gsap.fromTo(art, { x: 120, rotate: 2 }, { x: -60, rotate: -1, ease: "none", scrollTrigger: { trigger: s, containerAnimation: tl, start: "left right", end: "right left", scrub: true } });
+          if (art) gsap.fromTo(art, { x: 140 }, { x: -60, ease: "none", scrollTrigger: { trigger: s, containerAnimation: tl, start: "left right", end: "right left", scrub: true } });
           if (ghost) gsap.fromTo(ghost, { x: 200 }, { x: -200, ease: "none", scrollTrigger: { trigger: s, containerAnimation: tl, start: "left right", end: "right left", scrub: true } });
           const title = $(".stage-title", s);
           if (title) gsap.fromTo(title, { opacity: 0.15 }, { opacity: 1, ease: "none", scrollTrigger: { trigger: s, containerAnimation: tl, start: "left 80%", end: "left 30%", scrub: true } });
@@ -504,7 +534,7 @@
         });
         item.classList.toggle("is-open", open);
         btn.setAttribute("aria-expanded", String(open));
-        gsap.to(bodyEl, { height: open ? "auto" : 0, duration: REDUCED ? 0 : 0.9, ease: EASE_IO, onComplete: () => ST.refresh() });
+        gsap.to(bodyEl, { height: open ? "auto" : 0, duration: 0.9, ease: EASE_IO, onComplete: () => ST.refresh() });
       });
     });
     if (float && FINE && !REDUCED) {
@@ -532,23 +562,22 @@
      PROJECT
      ======================================================================== */
   const PARTS = [
-    { id: "jetty", t: "Seawater intake & outfall", d: "The plant sits on the Bay of Bengal. Seawater is drawn in to condense steam after it leaves the turbines and is returned to the sea after cooling, under monitored temperature limits." },
-    { id: "yard", t: "Coal handling & stockyard", d: "Coal arrives, is unloaded, stacked and blended in the stockyard before conveyors carry it to the crushers and bunkers that feed each boiler." },
-    { id: "boiler", t: "Boilers", d: "Two boilers, one for each 520 MW unit, burn pulverised coal to raise high-pressure steam. This is where the plant's energy is released." },
-    { id: "turbine", t: "Turbine hall", d: "Steam spins the turbine-generator sets. Each set turns heat into rotation, and rotation into electricity at grid frequency." },
-    { id: "stack", t: "Chimney & emissions control", d: "Flue gas passes through electrostatic precipitators that capture fly ash before it reaches the chimney. Emissions are monitored continuously." },
-    { id: "switch", t: "Switchyard", d: "Generator output is stepped up to transmission voltage and dispatched to the state grid, supplying the distribution companies of Andhra Pradesh and Telangana." },
-    { id: "ash", t: "Ash handling", d: "Fly ash and bottom ash are collected and stored, with ash put to use in cement, bricks and construction wherever possible." },
+    { id: "jetty", img: "ship-harbour", t: "Seawater intake & outfall", d: "The plant sits on the Bay of Bengal. Seawater is drawn in to condense steam after it leaves the turbines and is returned to the sea after cooling, under monitored temperature limits." },
+    { id: "yard", img: "plant-raikheda", t: "Coal handling & stockyard", d: "Coal arrives, is unloaded, stacked and blended in the stockyard before conveyors carry it to the crushers and bunkers that feed each boiler." },
+    { id: "boiler", img: "plant-barh", t: "Boilers", d: "Two boilers, one for each 520 MW unit, burn pulverised coal to raise high-pressure steam. This is where the plant's energy is released." },
+    { id: "turbine", img: "turbine-hall", t: "Turbine hall", d: "Steam spins the turbine-generator sets. Each set turns heat into rotation, and rotation into electricity at grid frequency." },
+    { id: "stack", img: "plant-dusk", t: "Chimney & emissions control", d: "Flue gas passes through electrostatic precipitators that capture fly ash before it reaches the chimney. Emissions are monitored continuously." },
+    { id: "switch", img: "transformers", t: "Switchyard", d: "Generator output is stepped up to transmission voltage and dispatched to the state grid, supplying the distribution companies of Andhra Pradesh and Telangana." },
+    { id: "ash", img: "pumps", t: "Ash handling", d: "Fly ash and bottom ash are collected and stored, with ash put to use in cement, bricks and construction wherever possible." },
   ];
 
   function project() {
     arrive().then(() => {
-      if (REDUCED) return;
       gsap.fromTo(".p-hero-title .line-inner", { yPercent: 115 }, { yPercent: 0, duration: 1.6, stagger: 0.1 });
       gsap.fromTo(".p-hero-title .label, .p-hero-title .serif, .p-hero-data > div", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.08, delay: 0.4 });
-      gsap.fromTo(".p-layer", { yPercent: 8 }, { yPercent: 0, duration: 2.2, stagger: 0.08, ease: "power3.out" });
+      gsap.fromTo(".p-photo img", { scale: 1.2 }, { scale: 1, duration: 2.8, ease: "power3.out" });
     });
-    if (!REDUCED) gsap.set(".p-hero-title .line-inner", { yPercent: 115 });
+    gsap.set(".p-hero-title .line-inner", { yPercent: 115 });
 
     // On narrow screens keep the chimney and boiler house in frame rather than the sea
     if (!DESKTOP()) $$(".p-layer svg").forEach((svg) => svg.setAttribute("preserveAspectRatio", "xMinYMax slice"));
@@ -560,15 +589,15 @@
         gsap.to(layer, { yPercent: depth * -30, scale: 1 + depth * 0.08, ease: "none", scrollTrigger: { trigger: ".p-hero", start: "top top", end: "bottom bottom", scrub: true } });
       });
       gsap.to(".p-hero-title h1", { yPercent: -40, opacity: 0.0, ease: "none", scrollTrigger: { trigger: ".p-hero", start: "top top", end: "60% top", scrub: true } });
-      gsap.to(".p-sun", { attr: { cy: 300 }, ease: "none", scrollTrigger: { trigger: ".p-hero", start: "top top", end: "bottom bottom", scrub: true } });
-      // Chimney plume drift loop
-      gsap.to(".plume", { x: 30, opacity: 0, duration: 6, repeat: -1, stagger: { each: 2, repeat: -1 }, ease: "none" });
+
     }
 
     // Plant explorer
     const stage = $(".explorer-stage");
     if (stage) {
       const ix = $(".explorer-panel .ix"), t = $(".explorer-panel h3"), d = $(".explorer-panel p.desc");
+      const ph = $(".explorer-photo img");
+      PARTS.forEach((p) => { const pre = new Image(); pre.src = `assets/img/${p.img}-900.webp`; }); // warm the cache
       const listBtns = $$(".explorer-list button");
       let cur = -1;
       const show = (i) => {
@@ -580,12 +609,17 @@
         $$(".part", stage).forEach((el) => el.classList.toggle("is-active", el.dataset.part === p.id));
         $$(".hotspot", stage).forEach((el) => { const a = el.dataset.part === p.id; el.classList.toggle("is-active", a); el.setAttribute("aria-pressed", String(a)); });
         listBtns.forEach((b, j) => b.classList.toggle("is-active", j === i));
-        const swap = () => { ix.textContent = String(i + 1).padStart(2, "0"); t.textContent = p.t; d.textContent = p.d; };
-        if (REDUCED) { swap(); return; }
+        const swap = () => {
+          ix.textContent = String(i + 1).padStart(2, "0"); t.textContent = p.t; d.textContent = p.d;
+          if (ph) { ph.src = `assets/img/${p.img}-900.webp`; ph.alt = p.t; }
+        };
+
         gsap.timeline()
           .to([ix, t, d], { opacity: 0, y: -16, duration: 0.3, ease: "power2.in", stagger: 0.03 })
+          .to(ph, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.45, ease: "power3.in" }, 0)
           .add(swap)
-          .fromTo([ix, t, d], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.06 });
+          .fromTo(ph, { clipPath: "inset(100% 0% 0% 0%)", scale: 1.15 }, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1, ease: "expo.out" })
+          .fromTo([ix, t, d], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.06 }, "<0.1");
       };
       $$(".hotspot", stage).forEach((h) => {
         const i = PARTS.findIndex((p) => p.id === h.dataset.part);
@@ -599,25 +633,19 @@
       show(2);
     }
 
-    // Timeline — drag with inertia, plus native horizontal scroll
+    // Timeline + gallery — drag with inertia, plus native horizontal scroll
+    $$(".drag-rail").forEach(dragRail);
     const rail = $(".timeline-rail");
+    if (rail) dragRail(rail);
     if (rail) {
-      let down = false, sx = 0, sl = 0, v = 0, lx = 0, raf;
-      rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; sx = e.clientX; sl = rail.scrollLeft; lx = e.clientX; v = 0; rail.classList.add("is-drag"); cancelAnimationFrame(raf); });
-      window.addEventListener("pointermove", (e) => { if (!down) return; rail.scrollLeft = sl - (e.clientX - sx); v = e.clientX - lx; lx = e.clientX; });
-      window.addEventListener("pointerup", () => {
-        if (!down) return; down = false; rail.classList.remove("is-drag");
-        const glide = () => { v *= 0.94; rail.scrollLeft -= v; if (Math.abs(v) > 0.4) raf = requestAnimationFrame(glide); };
-        if (!REDUCED) glide();
-      });
-      if (!REDUCED) {
+      {
         gsap.fromTo($$(".milestone", rail), { opacity: 0, x: 80 }, { opacity: 1, x: 0, stagger: 0.1, duration: 1.2, scrollTrigger: { trigger: rail, start: "top 80%" } });
       }
     }
 
     // Responsibility gauge
     const gauge = $(".resp-meter .arc");
-    if (gauge && !REDUCED) {
+    if (gauge) {
       const len = gauge.getTotalLength();
       gsap.fromTo(gauge, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: ".resp", start: "top 60%", end: "bottom 80%", scrub: true } });
       const needle = $(".resp-meter .needle");
@@ -626,28 +654,41 @@
     }
   }
 
+  function dragRail(rail) {
+    let down = false, sx = 0, sl = 0, v = 0, lx = 0, raf;
+    rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; sx = e.clientX; sl = rail.scrollLeft; lx = e.clientX; v = 0; rail.classList.add("is-drag"); cancelAnimationFrame(raf); });
+    window.addEventListener("pointermove", (e) => { if (!down) return; rail.scrollLeft = sl - (e.clientX - sx); v = e.clientX - lx; lx = e.clientX; });
+    window.addEventListener("pointerup", () => {
+      if (!down) return; down = false; rail.classList.remove("is-drag");
+      const glide = () => { v *= 0.94; rail.scrollLeft -= v; if (Math.abs(v) > 0.4) raf = requestAnimationFrame(glide); };
+      glide();
+    });
+    rail.addEventListener("dragstart", (e) => e.preventDefault());
+  }
+
   /* ========================================================================
      INVESTORS
      ======================================================================== */
   function investors() {
     arrive().then(() => {
-      if (REDUCED) return;
       gsap.fromTo(".i-hero h1 .line-inner", { yPercent: 115 }, { yPercent: 0, duration: 1.6, stagger: 0.1 });
+      gsap.fromTo(".i-hero-photo", { clipPath: "polygon(100% 0, 100% 0, 100% 100%, 100% 100%)" }, { clipPath: "polygon(18% 0, 100% 0, 100% 100%, 0% 100%)", duration: 1.8, ease: "expo.inOut" });
+      gsap.fromTo(".i-hero-photo img", { scale: 1.25 }, { scale: 1, duration: 2.6, ease: "power3.out" });
       gsap.fromTo(".i-hero-top > *, .i-hero-base > *", { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: 0.08, duration: 1.1, delay: 0.5 });
       $$(".ledger path").forEach((p, i) => {
         const len = p.getTotalLength();
         gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 3, ease: "power2.inOut", delay: 0.2 + i * 0.12 });
       });
     });
+    gsap.set(".i-hero h1 .line-inner", { yPercent: 115 });
     if (!REDUCED) {
-      gsap.set(".i-hero h1 .line-inner", { yPercent: 115 });
       gsap.to(".ledger svg", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".i-hero", start: "top top", end: "bottom top", scrub: true } });
       gsap.to(".i-hero h1", { yPercent: -20, ease: "none", scrollTrigger: { trigger: ".i-hero", start: "top top", end: "bottom top", scrub: true } });
     }
 
     // Statement — words light up
     const q = $(".statement blockquote");
-    if (q && !REDUCED) {
+    if (q) {
       split(q, "words");
       gsap.fromTo($$(".word", q), { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: q, start: "top 80%", end: "bottom 50%", scrub: 0.6 } });
     }
@@ -672,7 +713,7 @@
         if (ok) shown.push(d);
       });
       if (empty) empty.style.display = shown.length ? "none" : "block";
-      if (!REDUCED) gsap.fromTo(shown, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.035, overwrite: true });
+      gsap.fromTo(shown, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.035, overwrite: true });
       ST.refresh();
     };
     filters.forEach((b) => b.addEventListener("click", () => {
@@ -700,7 +741,7 @@
     const big = $(".c-left h1 .big");
     if (big) split(big, "chars");
     arrive().then(() => {
-      if (REDUCED) return;
+      gsap.fromTo(".c-photo img", { scale: 1.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 2.6, ease: "power3.out" });
       gsap.fromTo($$(".char", h1), { yPercent: 110, rotate: 8 }, { yPercent: 0, rotate: 0, duration: 1.4, stagger: 0.035 });
       gsap.fromTo(".c-left .serif, .c-left .clock-row > *, .c-right .form-head, .c-right .field, .c-right .topics, .c-right .form-foot", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.1, stagger: 0.06, delay: 0.3 });
     });
@@ -753,16 +794,43 @@
         const bad = fields.filter((f) => !check(f));
         if (bad.length) {
           $("input, textarea", bad[0]).focus();
-          if (!REDUCED) gsap.fromTo(bad, { x: -8 }, { x: 0, duration: 0.7, ease: "elastic.out(1, 0.3)" });
+          gsap.fromTo(bad, { x: -8 }, { x: 0, duration: 0.7, ease: "elastic.out(1, 0.3)" });
           return;
         }
         const wrap = form.closest(".form-wrap");
         const done = () => { wrap.classList.add("is-sent"); const s = $(".form-success", wrap); s.setAttribute("tabindex", "-1"); s.focus(); };
-        if (REDUCED) { done(); return; }
+
         gsap.to($(".form-body", wrap), { opacity: 0, y: -30, duration: 0.6, ease: "power3.in", onComplete: () => {
           done();
           gsap.fromTo(".form-success > *", { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: 0.1, duration: 1.2 });
         } });
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Motion switch + notice
+     ------------------------------------------------------------------------ */
+  function initMotionSwitch() {
+    const setMode = (m) => { local.set("hnp-motion", m); location.reload(); };
+    $$("[data-motion-toggle]").forEach((b) => {
+      const label = $("[data-motion-label]", b);
+      if (label) label.textContent = REDUCED ? "Calm" : "Full";
+      b.setAttribute("aria-pressed", String(!REDUCED));
+      b.addEventListener("click", () => setMode(REDUCED ? "full" : "calm"));
+    });
+    if (AUTO_CALM && !store.get("hnp-notice")) {
+      store.set("hnp-notice", "1");
+      const n = document.createElement("div");
+      n.className = "motion-notice";
+      n.setAttribute("role", "status");
+      n.innerHTML = '<p>Your device asks for reduced motion, so animations are simplified.</p><button type="button" data-act="full">Turn on full motion</button><button type="button" data-act="close" aria-label="Dismiss">×</button>';
+      body.appendChild(n);
+      gsap.fromTo(n, { yPercent: 120 }, { yPercent: 0, duration: 0.9, delay: 1.2 });
+      n.addEventListener("click", (e) => {
+        const act = e.target.closest("button")?.dataset.act;
+        if (act === "full") setMode("full");
+        if (act === "close") gsap.to(n, { yPercent: 140, duration: 0.6, ease: "power3.in", onComplete: () => n.remove() });
       });
     }
   }
@@ -773,10 +841,33 @@
   const yearEl = $("[data-year]");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
   initClocks();
+  initMotionSwitch();
   initReveals();
   ({ home, project, investors, contact })[PAGE]?.();
 
   // Re-measure once fonts settle so pinned sections use final metrics
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ST.refresh());
   window.addEventListener("load", () => ST.refresh());
+}
+
+/* If the bundled libraries are missing (e.g. pages copied without js/vendor),
+   fetch the same versions from a public CDN before starting. */
+(function boot() {
+  if (window.gsap && window.ScrollTrigger) { hnpStart(); return; }
+  const CDN = [
+    ["gsap", "https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"],
+    ["ScrollTrigger", "https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"],
+    ["Lenis", "https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"],
+  ];
+  const load = (i) => {
+    if (i >= CDN.length) { hnpStart(); return; }
+    const [name, src] = CDN[i];
+    if (window[name]) { load(i + 1); return; }
+    const sc = document.createElement("script");
+    sc.src = src;
+    sc.onload = sc.onerror = () => load(i + 1);
+    document.head.appendChild(sc);
+  };
+  console.warn("[HNP] Bundled animation libraries not found; loading them from CDN.");
+  load(0);
 })();

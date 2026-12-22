@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230d0e0b'/%3E%3Cpath d='M4 20c5-11 9-11 16 0s11 11 16 0' fill='none' stroke='%23ff4a1c' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("hnp-arrive")){document.documentElement.classList.add("is-arriving");sessionStorage.removeItem("hnp-arrive")}}catch(e){}</script>
 </head>
@@ -43,6 +43,7 @@
   <div class="menu-aside">
     <div><h3 class="mono">Palavalasa · IST</h3><p class="menu-clock" data-clock></p></div>
     <div><h3 class="mono">Write to us</h3><a class="wire" href="contact.html" data-label="Contact">Enquiry form <span class="arrow"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6.5 4H14v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6.5 4H14v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></div>
+    <div><h3 class="mono">Animation</h3><button class="motion-toggle" type="button" data-motion-toggle aria-pressed="true"><span class="sw" aria-hidden="true"></span>Motion: <span data-motion-label>Full</span></button></div>
     <div><h3 class="mono">Part of</h3><a class="wire" href="https://www.hindujagroup.com" target="_blank" rel="noopener">The Hinduja Group <span class="arrow"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6.5 4H14v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6.5 4H14v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></div>
   </div>
 </nav>
@@ -51,6 +52,7 @@
 
   <!-- 01 · HERO ─ type over a drawn ledger of moving lines -->
   <section class="i-hero" aria-labelledby="i-title">
+    <figure class="i-hero-photo" aria-hidden="true"><img src="assets/img/control-room-1600.webp" srcset="assets/img/control-room-900.webp 900w, assets/img/control-room-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="1600" height="900" alt="" decoding="async" fetchpriority="high"></figure>
     <div class="ledger" aria-hidden="true">
       <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
         <path d="M0 700C200 680 300 620 450 640S700 560 850 520 1100 470 1250 400 1450 330 1600 300"/>
@@ -88,6 +90,15 @@
       <blockquote>A power station is a long-term promise. We report on it the same way: <em>plainly, completely, and on time.</em></blockquote>
       <figcaption class="mono" style="opacity:.6">Hinduja National Power Corporation Ltd.</figcaption>
     </figure>
+  </section>
+
+  <!-- PHOTO BAND -->
+  <section class="photo-band photo-band--short" aria-label="Visakhapatnam port">
+    <figure class="photo-band-img" data-img-zoom><img src="assets/img/port-vizag-1600.webp" srcset="assets/img/port-vizag-900.webp 900w, assets/img/port-vizag-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="1600" height="1065" alt="Visakhapatnam port and harbour seen from Ross Hill" decoding="async" loading="lazy"></figure>
+    <div class="photo-band-copy wrap">
+      <p class="label" style="color:var(--paper)">Long-term infrastructure</p>
+      <p class="photo-band-quote" data-lines><span class="line-mask"><span class="line-inner">Assets measured</span></span><span class="line-mask"><span class="line-inner"><span class="serif">in decades.</span></span></span></p>
+    </div>
   </section>
 
   <!-- 03 · LIBRARY ─ filterable, searchable document index -->
@@ -230,7 +241,15 @@
     <div class="footer-base">
       <span>&copy; <span data-year>2026</span> Hinduja National Power Corporation Ltd.</span>
       <span>A Hinduja Group company</span>
+      <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="true"><span class="sw" aria-hidden="true"></span>Motion: <span data-motion-label>Full</span></button>
       <a href="#main">Back to top &uarr;</a>
+    </div>
+    <details class="credits">
+      <summary>Photo credits</summary>
+      <p>Photographs are representative, used under the licences shown, until HNPCL's own photography is supplied.</p>
+      <ul>{CREDITS}</ul>
+    </details>
+    <div>
     </div>
   </div>
 </footer>

@@ -1,0 +1,86 @@
+{
+ "plant-dusk": [
+  1600,
+  1065
+ ],
+ "plant-rajpura": [
+  1600,
+  1065
+ ],
+ "port-vizag": [
+  1600,
+  1065
+ ],
+ "heritage": [
+  1600,
+  900
+ ],
+ "coast-sunrise": [
+  500,
+  333
+ ],
+ "coast-rocks": [
+  500,
+  333
+ ],
+ "ship-harbour": [
+  500,
+  375
+ ],
+ "plant-raikheda": [
+  500,
+  333
+ ],
+ "plant-barh": [
+  1600,
+  900
+ ],
+ "turbine-hall": [
+  1600,
+  900
+ ],
+ "pylons": [
+  500,
+  333
+ ],
+ "control-room": [
+  1600,
+  900
+ ],
+ "transformers": [
+  500,
+  333
+ ],
+ "pumps": [
+  1600,
+  900
+ ],
+ "substation": [
+  500,
+  333
+ ],
+ "community": [
+  500,
+  333
+ ],
+ "gallery-1": [
+  1600,
+  900
+ ],
+ "gallery-2": [
+  500,
+  375
+ ],
+ "gallery-3": [
+  500,
+  333
+ ],
+ "gallery-4": [
+  500,
+  333
+ ],
+ "gallery-5": [
+  1600,
+  1065
+ ]
+}

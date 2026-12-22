@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230d0e0b'/%3E%3Cpath d='M4 20c5-11 9-11 16 0s11 11 16 0' fill='none' stroke='%23ff4a1c' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("hnp-arrive")){document.documentElement.classList.add("is-arriving");sessionStorage.removeItem("hnp-arrive")}}catch(e){}</script>
 </head>
@@ -43,6 +43,7 @@
   <div class="menu-aside">
     <div><h3 class="mono">Palavalasa · IST</h3><p class="menu-clock" data-clock></p></div>
     <div><h3 class="mono">Write to us</h3><a class="wire" href="contact.html" data-label="Contact">Enquiry form <span class="arrow"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6.5 4H14v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6.5 4H14v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></div>
+    <div><h3 class="mono">Animation</h3><button class="motion-toggle" type="button" data-motion-toggle aria-pressed="true"><span class="sw" aria-hidden="true"></span>Motion: <span data-motion-label>Full</span></button></div>
     <div><h3 class="mono">Part of</h3><a class="wire" href="https://www.hindujagroup.com" target="_blank" rel="noopener">The Hinduja Group <span class="arrow"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6.5 4H14v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6.5 4H14v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></div>
   </div>
 </nav>
@@ -59,6 +60,7 @@
 
   <!-- 01 · HERO ─ kinetic type over a live 50 Hz waveform field -->
   <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-photo" aria-hidden="true"><img src="assets/img/plant-dusk-1600.webp" srcset="assets/img/plant-dusk-900.webp 900w, assets/img/plant-dusk-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="1600" height="1065" alt="" decoding="async" fetchpriority="high"></div>
     <canvas class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-meta">
       <span>Hinduja National Power Corporation Ltd.</span>
@@ -112,6 +114,15 @@
     </div>
   </section>
 
+  <!-- PHOTO BAND ─ full-bleed coast, image scales as it passes -->
+  <section class="photo-band" aria-label="The coast at Visakhapatnam">
+    <figure class="photo-band-img" data-img-zoom><img src="assets/img/coast-sunrise-1600.webp" srcset="assets/img/coast-sunrise-900.webp 900w, assets/img/coast-sunrise-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="500" height="333" alt="Sunrise over the beach at Visakhapatnam on the Bay of Bengal" decoding="async" loading="lazy"></figure>
+    <div class="photo-band-copy wrap">
+      <p class="label" style="color:var(--paper)">Visakhapatnam · Bay of Bengal</p>
+      <p class="photo-band-quote" data-lines><span class="line-mask"><span class="line-inner">Built on the coast,</span></span><span class="line-mask"><span class="line-inner"><span class="serif">for the state behind it.</span></span></span></p>
+    </div>
+  </section>
+
   <!-- 03 · JOURNEY ─ pinned horizontal story: ship to socket -->
   <section class="journey" aria-labelledby="journey-title">
     <div class="journey-head">
@@ -130,16 +141,9 @@
           <div class="stage-n"><span>Stage 01</span><span>Coast</span></div>
           <h3 class="stage-title display"><span class="serif">it begins at</span>Sea</h3>
           <p class="stage-copy">Fuel arrives along the coast and is unloaded for the plant. Its position on the Bay of Bengal also gives the station its cooling water.</p>
-          <div class="stage-art" aria-hidden="true">
-            <svg viewBox="0 0 400 320" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M20 240h360M40 262h320M70 284h260" opacity=".35"/>
-              <path d="M60 200h250l-30 40H90Z"/>
-              <path d="M120 200v-36h70v36M140 164v-22h30v22M210 200v-20h60v20"/>
-              <path d="M300 60v140M300 60h-80M300 60l40 30M228 60v40" />
-              <rect x="214" y="100" width="28" height="18" stroke="#ff4a1c"/>
-              <path d="M228 60 300 110" opacity=".4"/>
-            </svg>
-          </div>
+          <figure class="stage-art stage-photo" data-img-reveal>
+            <img src="assets/img/ship-harbour-1600.webp" srcset="assets/img/ship-harbour-900.webp 900w, assets/img/ship-harbour-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="500" height="375" alt="A cargo ship entering the inner harbour at Visakhapatnam" decoding="async" loading="lazy">
+          </figure>
           <span class="stage-ghost" aria-hidden="true">1</span>
         </article>
 
@@ -147,15 +151,9 @@
           <div class="stage-n"><span>Stage 02</span><span>Handling</span></div>
           <h3 class="stage-title display"><span class="serif">stacked &amp; blended in the</span>Yard</h3>
           <p class="stage-copy">Coal is stacked, blended and crushed, then carried by conveyor to the bunkers above each boiler.</p>
-          <div class="stage-art" aria-hidden="true">
-            <svg viewBox="0 0 400 320" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M20 270 90 190l70 80M120 270l80-100 90 100M250 270l60-70 70 70"/>
-              <path d="M40 270h340" opacity=".35"/>
-              <path d="M200 170 330 60l20 14-130 110" />
-              <path d="M330 60v-20h50v40h-30" />
-              <g stroke="#ff4a1c"><circle cx="240" cy="136" r="5"/><circle cx="276" cy="106" r="5"/><circle cx="312" cy="76" r="5"/></g>
-            </svg>
-          </div>
+          <figure class="stage-art stage-photo" data-img-reveal>
+            <img src="assets/img/plant-raikheda-1600.webp" srcset="assets/img/plant-raikheda-900.webp 900w, assets/img/plant-raikheda-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="500" height="333" alt="Coal handling structures at a thermal power station" decoding="async" loading="lazy">
+          </figure>
           <span class="stage-ghost" aria-hidden="true">2</span>
         </article>
 
@@ -163,15 +161,9 @@
           <div class="stage-n"><span>Stage 03</span><span>Combustion</span></div>
           <h3 class="stage-title display"><span class="serif">heat is released in the</span>Boiler</h3>
           <p class="stage-copy">Pulverised coal burns in each of two boilers, turning water into high-pressure, high-temperature steam.</p>
-          <div class="stage-art" aria-hidden="true">
-            <svg viewBox="0 0 400 320" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="110" y="30" width="150" height="260"/>
-              <path d="M110 70h150M110 110h150M110 150h150M110 190h150M110 230h150M147 30v260M185 30v260M223 30v260" opacity=".3"/>
-              <path d="M185 270c-30-30 10-50 0-80 30 25 40 60 0 80Z" stroke="#ff4a1c" fill="rgba(255,74,28,.12)"/>
-              <path d="M260 80h70v-50h40M260 140h50" />
-              <path d="M30 290h340" opacity=".35"/>
-            </svg>
-          </div>
+          <figure class="stage-art stage-photo" data-img-reveal>
+            <img src="assets/img/plant-barh-1600.webp" srcset="assets/img/plant-barh-900.webp 900w, assets/img/plant-barh-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="1600" height="900" alt="Boiler house and chimney of a coal-fired power station" decoding="async" loading="lazy">
+          </figure>
           <span class="stage-ghost" aria-hidden="true">3</span>
         </article>
 
@@ -179,16 +171,9 @@
           <div class="stage-n"><span>Stage 04</span><span>Rotation</span></div>
           <h3 class="stage-title display"><span class="serif">steam spins the</span>Turbine</h3>
           <p class="stage-copy">Steam drives the turbine-generator sets. Heat becomes rotation; rotation becomes electricity at grid frequency.</p>
-          <div class="stage-art" aria-hidden="true">
-            <svg viewBox="0 0 400 320" fill="none" stroke="currentColor" stroke-width="1.5">
-              <g style="transform-origin:200px 160px;animation:spin 9s linear infinite">
-                <circle cx="200" cy="160" r="110"/>
-                <circle cx="200" cy="160" r="22" stroke="#ff4a1c"/>
-                <path d="M200 50v88M200 182v88M90 160h88M222 160h88M122 82l62 62M216 176l62 62M278 82l-62 62M184 176l-62 62" opacity=".6"/>
-              </g>
-              <circle cx="200" cy="160" r="140" opacity=".25" stroke-dasharray="2 8"/>
-            </svg>
-          </div>
+          <figure class="stage-art stage-photo" data-img-reveal>
+            <img src="assets/img/turbine-hall-1600.webp" srcset="assets/img/turbine-hall-900.webp 900w, assets/img/turbine-hall-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="1600" height="900" alt="A turbine-generator assembly inside a power station" decoding="async" loading="lazy">
+          </figure>
           <span class="stage-ghost" aria-hidden="true">4</span>
         </article>
 
@@ -196,14 +181,9 @@
           <div class="stage-n"><span>Stage 05</span><span>Transmission</span></div>
           <h3 class="stage-title display"><span class="serif">and out to the</span>Grid</h3>
           <p class="stage-copy">Voltage is stepped up in the switchyard and dispatched to the state grid, then to homes, farms and factories.</p>
-          <div class="stage-art" aria-hidden="true">
-            <svg viewBox="0 0 400 320" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M200 20 150 300M200 20l50 280M200 20v280" />
-              <path d="M110 80h180M130 140h140M170 80l60 60M230 80l-60 60M160 200h80M150 140l100 60M250 140l-100 60M140 260h120" />
-              <path d="M110 80c-50 30-80 40-110 40M290 80c50 30 80 40 110 40" stroke="#ff4a1c"/>
-              <path d="M130 140c-50 25-90 30-130 30M270 140c50 25 90 30 130 30" opacity=".5"/>
-            </svg>
-          </div>
+          <figure class="stage-art stage-photo" data-img-reveal>
+            <img src="assets/img/pylons-1600.webp" srcset="assets/img/pylons-900.webp 900w, assets/img/pylons-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="500" height="333" alt="High-voltage transmission lines crossing farmland in Andhra Pradesh" decoding="async" loading="lazy">
+          </figure>
           <span class="stage-ghost" aria-hidden="true">5</span>
         </article>
 
@@ -269,23 +249,8 @@
           <p>HNPCL is part of the Hinduja Group, a diversified, family-led enterprise founded in 1914. That long view shapes how the plant is run: for the decades of service it was built for, not for the next quarter.</p>
         </div>
 
-        <figure class="heritage-art" aria-hidden="true">
-          <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" data-parallax="0.25">
-            <rect width="400" height="600" fill="#0a2c2a"/>
-            <circle cx="250" cy="210" r="130" fill="#ff4a1c"/>
-            <g stroke="#a9c7c0" stroke-width="1" fill="none" opacity=".55">
-              <path d="M0 330h400M0 360h400M0 390h400M0 420h400M0 450h400M0 480h400M0 510h400M0 540h400M0 570h400"/>
-            </g>
-            <rect x="0" y="330" width="400" height="270" fill="#0f3d3a" opacity=".7"/>
-            <g fill="#0d0e0b">
-              <rect x="60" y="150" width="22" height="200"/>
-              <rect x="96" y="240" width="90" height="110"/>
-              <rect x="186" y="270" width="120" height="80"/>
-              <rect x="120" y="210" width="40" height="30"/>
-            </g>
-            <path d="M71 150c10-40 50-60 40-110" stroke="#ece8df" stroke-width="1.2" fill="none" opacity=".5"/>
-            <text x="24" y="580" font-family="IBM Plex Mono, monospace" font-size="11" fill="#a9c7c0" letter-spacing="2">PALAVALASA — DUSK STUDY</text>
-          </svg>
+        <figure class="heritage-art" data-img-reveal>
+          <div class="heritage-art-inner" data-parallax="0.2"><img src="assets/img/heritage-1600.webp" srcset="assets/img/heritage-900.webp 900w, assets/img/heritage-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="1600" height="900" alt="Engineers at work in a power station control room" decoding="async" loading="lazy"></div>
         </figure>
 
         <div class="heritage-block" data-reveal>
@@ -337,11 +302,12 @@
     </div>
 
     <div class="commit-float" aria-hidden="true"></div>
-    <template data-art><svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#0d0e0b"/><g fill="none" stroke="#ece8df" opacity=".6"><path d="M0 70q75-30 150 0t150 0M0 110q75-30 150 0t150 0M0 150q75-30 150 0t150 0"/></g><rect x="120" y="20" width="26" height="200" fill="#ff4a1c"/></svg></template>
-    <template data-art><svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#0f3d3a"/><g fill="none" stroke="#a9c7c0"><path d="M0 90c25-14 50-14 75 0s50 14 75 0 50-14 75 0 50 14 75 0M0 120c25-14 50-14 75 0s50 14 75 0 50-14 75 0 50 14 75 0M0 150c25-14 50-14 75 0s50 14 75 0 50-14 75 0 50 14 75 0"/></g><circle cx="230" cy="50" r="22" fill="#ff4a1c"/></svg></template>
-    <template data-art><svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#d4cebf"/><g fill="#0d0e0b"><circle cx="40" cy="40" r="3"/><circle cx="80" cy="40" r="3"/><circle cx="120" cy="40" r="3"/><circle cx="160" cy="40" r="3"/><circle cx="40" cy="80" r="3"/><circle cx="80" cy="80" r="3"/><circle cx="120" cy="80" r="3"/><circle cx="40" cy="120" r="3"/><circle cx="80" cy="120" r="3"/><circle cx="40" cy="160" r="3"/></g><path d="M150 200h130V110Z" fill="#ff4a1c"/></svg></template>
-    <template data-art><svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#ff4a1c"/><g fill="#0d0e0b"><rect x="40" y="120" width="40" height="70"/><rect x="100" y="90" width="40" height="100"/><rect x="160" y="60" width="40" height="130"/><rect x="220" y="30" width="40" height="160"/></g></svg></template>
-    <template data-art><svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#0a2c2a"/><g fill="#a9c7c0"><path d="M60 200c0-60 20-90 40-110 20 20 40 50 40 110Z"/><path d="M150 200c0-40 15-70 30-80 15 10 30 40 30 80Z" opacity=".6"/></g><path d="M0 200h300" stroke="#ff4a1c" stroke-width="3"/></svg></template>
+
+    <template data-art><img src="assets/img/plant-dusk-1600.webp" srcset="assets/img/plant-dusk-900.webp 900w, assets/img/plant-dusk-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="1600" height="1065" alt="" decoding="async" loading="lazy"></template>
+    <template data-art><img src="assets/img/coast-sunrise-1600.webp" srcset="assets/img/coast-sunrise-900.webp 900w, assets/img/coast-sunrise-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="500" height="333" alt="" decoding="async" loading="lazy"></template>
+    <template data-art><img src="assets/img/plant-raikheda-1600.webp" srcset="assets/img/plant-raikheda-900.webp 900w, assets/img/plant-raikheda-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="500" height="333" alt="" decoding="async" loading="lazy"></template>
+    <template data-art><img src="assets/img/community-1600.webp" srcset="assets/img/community-900.webp 900w, assets/img/community-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="500" height="333" alt="" decoding="async" loading="lazy"></template>
+    <template data-art><img src="assets/img/plant-dusk-1600.webp" srcset="assets/img/plant-dusk-900.webp 900w, assets/img/plant-dusk-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="1600" height="1065" alt="" decoding="async" loading="lazy"></template>
   </section>
 
 </main>
@@ -376,7 +342,15 @@
     <div class="footer-base">
       <span>&copy; <span data-year>2026</span> Hinduja National Power Corporation Ltd.</span>
       <span>A Hinduja Group company</span>
+      <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="true"><span class="sw" aria-hidden="true"></span>Motion: <span data-motion-label>Full</span></button>
       <a href="#main">Back to top &uarr;</a>
+    </div>
+    <details class="credits">
+      <summary>Photo credits</summary>
+      <p>Photographs are representative, used under the licences shown, until HNPCL's own photography is supplied.</p>
+      <ul>{CREDITS}</ul>
+    </details>
+    <div>
     </div>
   </div>
 </footer>
